@@ -10,7 +10,6 @@ const contoh = [
  ['Menghitung nilai fungsi','Diketahui f(x) = 2x + 3. Tentukan f(4).',['Ganti x dengan 4 sehingga f(4) = 2(4) + 3.','Kerjakan perkalian lebih dahulu. Hasilnya 8.','Tambahkan 3 pada 8.'],'f(4) = 11.'],
  ['Memeriksa suatu pemetaan','A = {1, 2, 3} dan B = {a, b, c}. Diberikan 1 → a, 2 → b, dan 3 → c. Apakah pemetaan ini merupakan fungsi?',['Periksa semua anggota A. Angka 1, 2, dan 3 masing-masing mempunyai pasangan.','Hitung panah yang keluar dari tiap anggota A. Semuanya memiliki tepat satu panah.'],'Ya, pemetaan ini merupakan fungsi dari A ke B.']
 ];
-// Setiap soal memuat pertanyaan, pilihan, indeks kunci (mulai dari nol), dan alasan.
 const kuis = [
  ['Apa yang dimaksud dengan relasi dari A ke B?',['Jumlah anggota A dan B','Himpunan bagian dari A × B','Irisan A dan B','Semua anggota B'],1,'Relasi memilih pasangan berurutan dari hasil kali Kartesius A × B.'],
  ['Jika A = {1, 2} dan B = {a, b, c}, berapa banyak anggota A × B?',['2','3','5','6'],3,'Setiap satu dari dua anggota A dapat dipasangkan dengan tiga anggota B, sehingga ada 2 × 3 = 6 pasangan.'],
@@ -20,7 +19,7 @@ const kuis = [
  ['Untuk A = {1, 2, 3} dan B = {2, 3, 4}, berapa pasangan yang memenuhi x < y?',['3','4','9','6'],3,'Untuk x = 1 ada tiga pasangan, untuk x = 2 ada dua, dan untuk x = 3 ada satu. Totalnya enam.'],
  ['Apa syarat fungsi dari A ke B?',['Setiap anggota B mendapat dua panah','A harus sama dengan B','Setiap anggota A mempunyai tepat satu pasangan di B','Semua anggota B harus terpakai'],2,'Periksa setiap anggota domain. Masing-masing harus memiliki tepat satu hasil.'],
  ['Dalam notasi f : A → B, himpunan A disebut apa?',['Domain','Kodomain','Range','Pasangan berurutan'],0,'A adalah domain atau daerah asal fungsi.'],
- ['Jika B = {a, b, c} dan panah hanya berakhir di a dan c, apa range fungsi?',['{a, b, c}','{b}','{a, c}','{a, b}'],2,'Range berisi semua hasil yang benar-benar tercapai, yaitu a dan c.'],
+ ['Diketahui A = {1, 2, 3} dan B = {a, b, c}. Fungsi f: A → B dipetakan sebagai berikut: 1 → a, 2 → b, dan 3 → b. Apa range fungsi tersebut?',['{a, b, c}','{b}','{a, c}','{a, b}'],3,'Range adalah anggota kodomain yang mendapat pasangan dari domain, yaitu {a, b}.'],
  ['Berapa f(4) untuk f(x) = 2x + 3?',['8','11','14','20'],1,'Substitusi memberi f(4) = 2 × 4 + 3 = 11.'],
  ['Jika f(x) = 2x + 3, berapa f(−2)?',['−7','7','1','−1'],3,'f(−2) = 2 × (−2) + 3 = −4 + 3 = −1.'],
  ['Untuk A = {1, 2} dan B = {a, b}, relasi mana yang merupakan fungsi?',['{(1,a), (1,b)}','{(2,b)}','{(1,a), (2,a)}','{(1,a), (1,b), (2,b)}'],2,'Angka 1 dan 2 sama-sama mempunyai tepat satu hasil. Keduanya boleh menuju a.'],

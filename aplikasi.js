@@ -5,7 +5,7 @@ const paths={home:'m3 10 9-7 9 7v10h-6v-6H9v6H3z',book:'M3 4q5-2 9 2 4-4 9-2v15q
 const icon=k=>`<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
 const pairs=[[0,0],[1,1],[2,2]], letters=['a','b','c'], nums=[1,2,3], doubles=[2,4,6];
 let diagramId=0;
-// Indeks pasangan menunjuk posisi anggota pada larik A dan B.
+
 function graph(A,B,edges,hero=false){
  const id=++diagramId,y=(i,n)=>n===1?115:65+i*102/(n-1),a=hero?'#ffcf9d':'#f6d9bc',b=hero?'#aed9de':'#c6e3e5',ink=hero?'#ffe0ad':'#345671';
  const nodes=(v,x,fill)=>v.map((n,i)=>`<circle cx="${x}" cy="${y(i,v.length)}" r="12.5" fill="#fffc"/><text x="${x}" y="${y(i,v.length)+5}" font-size="16">${n}</text>`).join('');
@@ -22,7 +22,7 @@ const cards=()=>`<div class="cards">${modul.map(([title,desc,tint],i)=>`<a class
 const title=(k,t,d='')=>`<span class="eyebrow line">${k}</span><h1 class="pagetitle">${t}</h1>${d?`<p class="lead">${d}</p>`:''}`;
 const fig=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
 const formula=s=>`<div class="formula">${s}</div>`;
-// Simpan beranda dari index.html agar suntingan tetap tampil saat kembali dari menu lain.
+
 const berandaAwal = document.getElementById("utama").innerHTML;
 function home() {
   return berandaAwal;
@@ -40,21 +40,28 @@ function lesson(n){
 }
 function examples(n){return title('Latihan terbimbing','Contoh Soal','Coba kerjakan setiap soal, lalu buka pembahasannya untuk mencocokkan langkahmu.')+contoh.map(([t,q,steps,ans],i)=>`<article class="panel" id="soal-${i+1}"><span class="eyebrow">Soal 0${i+1}</span><h2>${t}</h2><p>${q}</p><details ${i+1===n?'open':''}><summary>Lihat Pembahasan</summary><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="result"><b>Jawaban akhir</b><br>${ans}</div></details></article>`).join('')}
 function videos(){return title('Belajar melalui video','Video Pembelajaran')+`<section class="panel"><span class="eyebrow">Video Kelompok 6</span><h2>Mengenal Relasi dan Fungsi</h2><p>Ikuti contoh pemetaan y = 2x, lalu periksa kapan sebuah relasi dapat disebut fungsi.</p><div class="topspace" id="player"></div></section><section class="panel"><span class="eyebrow">Video pembelajaran lanjutan</span><h2>Pengertian Relasi dan Contoh Relasi</h2><p>Kak Hasan dari Yufid EDU menjelaskan relasi dengan diagram panah, pasangan berurutan, dan diagram Kartesius.</p><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=w7iqgPfpdUE">${icon('play')}Tonton di YouTube</a></div></section>`}
-function mountVideo(){let url;try{url=new URL(TAUTAN_VIDEO_KELOMPOK)}catch{}const valid=url&&url.protocol==='https:'&&/(^|\.)(youtube\.com|youtu\.be|instagram\.com|tiktok\.com)$/i.test(url.hostname);
- $('#player').innerHTML=`<div class="cover"><span class="eyebrow">Matematika Diskrit</span><strong>Mengenal Relasi dan Fungsi</strong>${valid?'<a class="btn primary" id="asli" rel="noopener" target="_blank">Putar video kelompok</a>':'<button aria-label="Putar video contoh" id="putar">▶</button><small>01:30</small>'}</div>${valid?'':'<p class="muted topspace">Video contoh sementara · 1 menit 30 detik · Tanpa suara</p>'}`;
- if(valid){$('#asli').href=url.href}else{$('#putar').onclick=()=>{$('#player').innerHTML='<video controls autoplay playsinline aria-label="Video contoh Mengenal Relasi dan Fungsi" src="contoh-video.mp4"></video><p class="muted">Video contoh sementara · Tanpa suara</p>'}}}
+function mountVideo() {
+    $('#player').innerHTML = `
+        <video controls playsinline preload="metadata" style="width:100%">
+            <source src="Presentasi_Kel6_MTD.mp4" type="video/mp4">
+        </video>
+        <p class="muted">
+            Video Presentasi Kelompok 6 · 3 menit 40 detik
+        </p>
+    `;
+}
 const edges=new Set(['0,0','1,1','2,2']);let kind=0;
 function sim(){return title('Praktik mandiri','Simulasi Interaktif','Ubah pasangan, hitung nilai fungsi, dan amati perubahan diagramnya.')+`<section class="panel"><h2>Susun diagram panah</h2><p>Pilih anggota A dan B, lalu tambahkan pasangannya. Tekan pasangan yang sudah ada untuk menghapusnya.</p><div class="controls">${[['asal','Anggota A',nums],['tujuan','Anggota B',letters]].map(([id,label,vs])=>`<label>${label}<select id="${id}">${vs.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')}<button class="btn primary" id="add">Tambah pasangan</button><button class="btn" id="clear">Kosongkan</button></div><div id="peta"></div><p aria-live="polite" id="pesan"></p></section><section class="panel"><h2>Hitung nilai fungsi</h2>${formula('f(x) = 2x + 3')}<label>Nilai x <input id="x" type="text" inputmode="decimal" value="4" placeholder="Misalnya −2,5"></label><div class="result" id="hasil" aria-live="polite"></div></section><section class="panel"><h2>Bandingkan jenis fungsi</h2><div class="tabs" id="jenis"></div><div id="jenisgambar"></div></section>`}
-// Syarat fungsi diperiksa untuk setiap anggota domain, termasuk yang belum dipasangkan.
+
 function verdict(A,es){const missing=[],many=[];A.forEach((v,i)=>{const count=es.filter(([x])=>x===i).length;if(count===0)missing.push(v);if(count>1)many.push(v)});return missing.length||many.length?'Bukan fungsi. '+[missing.length?`Anggota ${missing.join(', ')} belum memiliki pasangan.`:'',many.length?`Anggota ${many.join(', ')} mempunyai lebih dari satu pasangan.`:''].filter(Boolean).join(' '):'Merupakan fungsi. Setiap anggota A memiliki tepat satu pasangan di B.'}
 function drawMap(){const es=[...edges].sort().map(p=>p.split(',').map(Number));$('#peta').innerHTML=fig(graph(nums,letters,es),'Himpunan A = {1, 2, 3} dan B = {a, b, c}.')+`<div class="tabs">${es.map(([i,j])=>`<button class="btn chip" aria-label="Hapus pasangan ${nums[i]}, ${letters[j]}" data-p="${i},${j}">(${nums[i]}, ${letters[j]}) ×</button>`).join('')}</div><div class="result" aria-live="polite">${verdict(nums,es)}</div>`;$('#peta').querySelectorAll('button').forEach(b=>b.onclick=()=>{edges.delete(b.dataset.p);drawMap();$('#pesan').textContent='Pasangan dihapus.'})}
 function drawKind(){const [t,B,e,d]=kinds[kind];$('#jenis').innerHTML=kinds.map(([nm],i)=>`<button class="btn ${i===kind?'selected':''}" aria-pressed="${i===kind}" data-kind="${i}">${nm}</button>`).join('');$('#jenisgambar').innerHTML=fig(graph(nums,B,e),`<b>${t}.</b> ${d}`);$('#jenis').querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=Number(b.dataset.kind);drawKind();$('#jenis').children[kind].focus()})}
-// Bilangan desimal diskalakan menjadi bilangan bulat agar langkah hitung tetap tepat.
+
 function hitung(raw){const s=raw.trim().replace('−','-').replace(',','.');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return 'Masukkan satu bilangan, misalnya 4 atau −2,5.';if(s.length>80)return 'Gunakan bilangan hingga 79 karakter.';const [a,b='']=s.replace(/^[+-]/,'').split('.'),scale=10n**BigInt(b.length),x=BigInt((a||'0')+b)*(s.startsWith('-')?-1n:1n);const fmt=v=>{const n=(v<0n?-v:v).toString().padStart(b.length+1,'0'),out=b.length?n.slice(0,-b.length)+','+n.slice(-b.length).replace(/0+$/,''):n;return(v<0n?'−':'')+out.replace(/,$/,'')};return `f(${fmt(x)}) = 2 × (${fmt(x)}) + 3 = ${fmt(2n*x)} + 3 = ${fmt(2n*x+3n*scale)}`}
 function mountSim(){drawMap();drawKind();$('#add').onclick=()=>{const k=$('#asal').value+','+$('#tujuan').value;$('#pesan').textContent=edges.has(k)?'Pasangan tersebut sudah ada.':'Pasangan ditambahkan.';edges.add(k);drawMap()};$('#clear').onclick=()=>{edges.clear();drawMap();$('#pesan').textContent='Semua pasangan dihapus.'};$('#x').oninput=()=>$('#hasil').textContent=hitung($('#x').value);$('#x').oninput()}
 let answers=Array(kuis.length).fill(null),current=0,done=false;
 function quizPage(){return title('Evaluasi pemahaman','Kuis Interaktif','Kerjakan 15 soal pilihan ganda. Setelah selesai, kamu bisa melihat nilai dan pembahasan setiap jawaban.')+'<div id="quiz"></div>'}
-// Nilai dibulatkan ke bilangan bulat terdekat pada skala 0–100.
+
 function quizDraw(){const el=$('#quiz');if(done){const correct=answers.filter((v,i)=>v===kuis[i][2]).length;el.innerHTML=`<section class="panel"><span class="eyebrow">Hasil kuis</span><h2>Nilai ${Math.round(correct/kuis.length*100)} dari 100</h2><p>${correct} jawaban benar · ${kuis.length-correct} jawaban salah</p><button class="btn primary topspace" id="ulang">Ulangi Kuis</button></section><h2>Kunci dan pembahasan</h2>${kuis.map(([q,opts,k,d],i)=>`<article class="panel"><small>Soal ${i+1} · ${answers[i]===k?'Benar':'Salah'}</small><h3>${q}</h3><p>Jawabanmu: ${opts[answers[i]]}</p><p><b>Kunci: ${opts[k]}</b></p><p>${d}</p></article>`).join('')}`;$('#ulang').onclick=()=>{answers.fill(null);current=0;done=false;quizDraw();window.scrollTo(0,0)};return}
  const [q,opts]=kuis[current],filled=answers.filter(v=>v!==null).length;el.innerHTML=`<section class="panel"><div class="heading" style="margin-top:0"><b>Soal ${current+1} dari 15</b><small>${filled} terjawab</small></div><progress value="${filled}" max="15" aria-label="Jumlah soal terjawab"></progress><h2>${q}</h2><div class="topspace">${opts.map((o,i)=>`<button aria-pressed="${answers[current]===i}" class="answer" data-i="${i}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div><div class="actions"><button class="btn" id="prev" ${current?'':'disabled'}>Sebelumnya</button><button class="btn primary" id="next" ${answers[current]===null?'disabled':''}>${current===14?'Selesaikan Kuis':'Berikutnya'}</button></div></section>`;
  el.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{answers[current]=Number(b.dataset.i);quizDraw();el.querySelectorAll('.answer')[answers[current]].focus()});$('#prev').onclick=()=>{current--;quizDraw()};$('#next').onclick=()=>{if(current===14)done=true;else current++;quizDraw()}}
